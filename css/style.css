@@ -1,0 +1,61 @@
+/* Fonts switch automatically with the language direction */
+:root{--fd:'Cormorant Garamond',Georgia,serif;--fb:'Jost',system-ui,sans-serif;--fs:'Great Vibes',cursive}
+html[dir=rtl]{--fd:'Amiri','Noto Naskh Arabic',serif;--fb:'Noto Naskh Arabic','Amiri',sans-serif;--fs:'Amiri',serif}
+html{scroll-behavior:smooth}section{scroll-margin-top:4.5rem}
+html[dir=rtl] body{line-height:1.9}html[dir=rtl] *{letter-spacing:0!important}
+:focus-visible{outline:2px solid #9C7A35;outline-offset:3px}
+/* Shared pieces */
+.arch{border-radius:999px 999px 1.25rem 1.25rem}
+.card{background:#fffdf8;border:1px solid rgba(200,169,106,.35);box-shadow:0 18px 40px -26px rgba(122,92,34,.5)}
+.frame{position:relative;border:1px solid #C8A96A}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,169,106,.5);pointer-events:none}
+.orn{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1rem auto 2.5rem;max-width:16rem}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#C8A96A)}
+.orn::after{transform:scaleX(-1)}.orn svg{width:2rem;height:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:999px;border:1px solid #9C7A35;transition:.3s}
+.btn-gold{background:linear-gradient(135deg,#E0C78F,#B8975A);color:#2c2218}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(122,92,34,.7)}
+.btn-line{color:#7A5C22}.btn-line:hover{background:#7A5C22;color:#FBF7EF}
+.fl{position:absolute;width:clamp(5rem,16vw,6.75rem);height:clamp(5rem,16vw,6.75rem);pointer-events:none}
+.fl-s{top:-1rem;inset-inline-start:-1rem}
+.fl-e{bottom:-1rem;inset-inline-end:-1rem;transform:rotate(180deg)}
+html[dir=rtl] .fl-s{transform:scaleX(-1)}html[dir=rtl] .fl-e{transform:scaleY(-1)}
+html[dir=rtl] .flip svg{transform:scaleX(-1)}
+/* Header, menu */
+#hd.on{background:rgba(251,247,239,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(200,169,106,.4)}
+#mm{visibility:hidden;opacity:0;transform:translateY(-10px);transition:.35s}
+#mm.open{visibility:visible;opacity:1;transform:none}
+.lang-btn[aria-pressed=true]{background:#7A5C22;color:#FBF7EF}
+/* Hero entrance: the one orchestrated moment */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes zoom{from{transform:scale(1.1)}}
+.hi{animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--n,0)*.16s + .25s)}
+#heroimg{animation:zoom 3s cubic-bezier(.22,.61,.36,1) both}
+/* Countdown */
+@keyframes tick{from{opacity:.3;transform:translateY(-4px)}}.tick{animation:tick .35s both}
+/* Timeline (LTR + RTL through logical properties) */
+.tl{position:relative}
+.tl::before{content:"";position:absolute;inset-block:0;inset-inline-start:1.5rem;width:1px;background:linear-gradient(#C8A96A,rgba(200,169,106,.2))}
+.tl li{position:relative;padding:.75rem 0 1.5rem;padding-inline-start:4.5rem}
+.tl .dot{position:absolute;top:.75rem;inset-inline-start:0;width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;background:#FBF7EF;border:1px solid #C8A96A;color:#7A5C22;box-shadow:0 0 0 5px #FBF7EF}
+@media(min-width:768px){
+ .tl::before{inset-inline-start:50%}
+ .tl li{width:50%;padding-inline:0 4.5rem;text-align:end}
+ .tl li:nth-child(even){margin-inline-start:50%;padding-inline:4.5rem 0;text-align:start}
+ .tl li .dot{inset-inline-start:auto;inset-inline-end:-1.5rem}
+ .tl li:nth-child(even) .dot{inset-inline-end:auto;inset-inline-start:-1.5rem}
+}
+/* Gallery + lightbox */
+.g-item img{transition:transform .6s}.g-item:hover img{transform:scale(1.06)}
+#lb{position:fixed;inset:0;z-index:60;display:none;background:rgba(30,24,18,.95)}
+#lb.open{display:grid;place-items:center}
+#lbi{max-width:92vw;max-height:84vh;border-radius:.5rem;object-fit:contain}
+.lbb{position:absolute;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;color:#fff;background:rgba(255,255,255,.12)}
+.lbb:hover{background:rgba(200,169,106,.6)}
+.to-top{opacity:0;visibility:hidden;transition:.3s}.to-top.on{opacity:1;visibility:visible}
+/* Reveal on scroll */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+
+[tabindex="-1"]:focus{outline:none}
